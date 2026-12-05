@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: Init
+  servlet:
+    multipart:
+      max-file-size: 1MB
+      max-request-size: 10MB
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+      timeout: 1800s
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/design?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8
+    username: root
+    password: root
+
+server:
+  port: 8080
+
+jwt:
+  expiration: 604800000
+  secret: B7k9Xz1Qm4pL0wA8vN2cR6yH3tJ5fGdS
+
+mybatis-plus:
+  type-aliases-package: com.shop.admin.domain,com.shop.authorization.domain
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    mapUnderscoreToCamelCase: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-not-delete-value: 1
+      logic-delete-value: 0
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    path: /docs.html
+    enabled: true
+  enable-kotlin: false
+
+minio:
+  endpoint: http://127.0.0.1:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: animal-report
+  file-host: http://127.0.0.1:9000
+
+AliPay:
+  app-id: 9021000167666496
+  private-key: MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCDFvhO36aEwhcspvO6DrlHANKnS04fRlD/YSoD2VOFiJERLqWhTby3ByR3arQmprzM4bhCqOFtvEDhrGSrr4KZSlb/BrjvywUiit3EYejLrvFxL4srn8UlTBEG+E4ray0yNiFfKySMx2raQloNn7p76ZoVhaebyezZR3JiuXilNP8+qy1PJt6b5xAULdHKNVleGdioQn8KD/VZqfTRSz+wMNclAa0gIrJRvlcko0ixczSmNnzff9nCrzJU64NMcyPU1xbjJ6svLGwFQV9g1prIl5bDbtbHY97zvQerxvFiB8dk1fp5N+Jqv49AF9RSnNFzHGPbHwgkFxxJZMfxF7BbAgMBAAECggEAIgatTzPIMj966nEvZET8HIz/IMNwNLf4wEEFOdiIUGnhVbdo8JSP/mYRNhnxRvMSoI+aV1skoGoz4R/xRYsZ+BYOvMWO7VciLxQieh374hq3uuxfUGR5NLQo20lKaQS5x4W7Zct6Ajyk5KBCZbTnH9DD2QBHQC3Kl59u9mc0BJV82rxakV5xfyeJwPKx2NPt2VV8KRzhgmsViLgL/KodL7BIi71yuC2etjSYJvUcPTTcTLFITzdZCQvjHY3EljlMi33LUhaTzxbnwc0I44sJu2WLXYxy9/hUCv3BSojyVltyJM+Gltu6cGjlxFJhMCkahWLUGDjbHDP+LrFmTbLJiQKBgQC+h8u4cqq3FpHZfMjjMCSznINBSupOrSR489uCaBA3f1+Qj1tGU34WaaubhpUIIUOtjUuAJYNl8IZ/fIAWXsvpQqTC9IDl1/a02YQPuYyURnx3Kg8FlH8e4z7mpcNDjOq8GN+wdttuwWR8KHjT31jAJ8GvnoUHOhjmtBHcwPbMjwKBgQCwImkXQpfFf0R+vpNJS3eO2PgxM9LMrF6/YlYebSwD55i7l0KmOMuxccSITohIQ3qdc7NGhQxyIScds8q6r+S85jm/+Kz4/n/wnh2dax+/lyPyHo+9oPFr4AHwj6J6mc7qslDdECgIB0WkW5h6Ux3c2yDF28LunQukcIkBUuAddQKBgFJY1La6cIhDK/RI13ZBp4steRkuLMimUp4oH1ZkbaXe2knbe8KQcW10bGQCrcTew6Zt7BTNodXcN/U/tQh2HkGJuTY9gLxWM92EKWy2cEjhkgfa2LU7shmCc/wx5ov6irWTNpLJPBvJYAm9YEOKQ4yBYlfp9mriNEL5zsKPb9uHAoGAEUXennxWW/TmJ7PSx95RxD184X5ejtnclNI09djo9x0QOl1UGO768tTgXCmvbb7IWIaPLzw/AzZDGsOV/wbe3LOLOEtP0z9KFrO63cQyodxVlxnuKL+OzXBzYD8FxRYuV4/TJErAUkE8UCj3ZA+gnxcSOLUbgcD+8kpi9TFGbz0CgYA+5ssj3s62PLHw8m7oaAMK/GfM1pFm0EuL8f8QCwhm13WMPnWkJ9yUiOjjbM1yqiZVBoLd287KxD0NMdpN5UgMxAb0Mj+uGoY7BlC1orEgA6GZ3F7BR0KKbOWSChEg2+93a0bzq51f6FLOb1z0Wk9oCq5frBrf1ra64uQUbg60dw==
+  public-key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzp9LxAKNhUDSRZvDbD6QDj4B7+raAqeG+A1My+Gr2Od/pPmALEieeZLn8+ilYThtnyWe2FrnClwja1bF/3vc8hHmh/K6msYQLG83YyKSKIYkTVzjJcUtEwswxa0tt43UStQb9V4hge53/oPMpo0BHQkWxYD92B1YpWCKJJOLx/lD9GOCt5TZKqH7/xnUU42ATcVrsNBYIYnYwemoMxarIjjzPX6BMnMgvjQoqJ2BJ45Hud4/321YCxD+a+7T/uH0ExlwyU0H+lSJZOaROSafU58BMIY6zLg/Fu7K/zNjK+MMKo3BSXDBktfKhyJvF86XzG14PWmdhex5pq5Bxgz+iwIDAQAB
+  server-url: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+  notify-url: http://j9c57ab6.natappfree.cc/pay/notify
